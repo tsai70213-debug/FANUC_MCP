@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fanuc-parameters": {
+      "command": "python",
+      "args": ["server.py"],
+      "cwd": "."
+    }
+  }
+}

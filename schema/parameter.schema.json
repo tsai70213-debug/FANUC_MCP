@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/fanuc-parameter.schema.json",
+  "title": "FANUC MCP Parameter Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "document", "parameter", "description", "search", "source"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "manual_no", "manual_name", "manufacturer", "language"],
+      "properties": {
+        "document_id": {"type": "string"},
+        "manual_no": {"type": "string"},
+        "manual_name": {"type": "string"},
+        "manufacturer": {"const": "FANUC"},
+        "language": {"type": "string"}
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameter_no", "name", "status", "data_type", "scope", "unit", "valid_range", "default_value"],
+      "properties": {
+        "parameter_no": {"type": "integer", "minimum": 0},
+        "name": {"type": ["string", "null"]},
+        "status": {"enum": ["resolved", "unresolved"]},
+        "data_type": {"type": ["string", "null"]},
+        "scope": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "valid_range": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["minimum", "maximum"],
+              "properties": {"minimum": {"type": ["number", "null"]}, "maximum": {"type": ["number", "null"]}},
+              "additionalProperties": false
+            }
+          ]
+        },
+        "default_value": {"type": ["number", "string", "boolean", "null"]}
+      }
+    },
+    "description": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "details", "notes", "warnings"],
+      "properties": {
+        "summary": {"type": ["string", "null"]},
+        "details": {"type": ["string", "null"]},
+        "notes": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keywords", "search_text"],
+      "properties": {
+        "keywords": {"type": "array", "items": {"type": "string"}},
+        "search_text": {"type": "string"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "source_file", "source_page", "source_text", "extraction_status", "verification_note"],
+      "properties": {
+        "source_type": {"type": "string"},
+        "source_file": {"type": ["string", "null"]},
+        "source_page": {"type": ["integer", "null"], "minimum": 1},
+        "source_text": {"type": ["string", "null"]},
+        "extraction_status": {"enum": ["source_explicit", "conversation_summary", "unresolved_parameter"]},
+        "verification_note": {"type": "string"}
+      }
+    }
+  }
+}
